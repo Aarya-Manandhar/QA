@@ -27,18 +27,23 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://thinking-tester-contact-list.herokuapp.com/',
+    baseURL: 'https://demo.suiteondemand.com/',
     screenshot: 'only-on-failure',
     video: "retain-on-failure",
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    /* Slow down actions by 1000ms so you can see what is happening */
+    launchOptions: {
+      slowMo: 800,  // 800ms delay between actions so you can follow along
+      headless: false, // Open real Chrome browser window
+    },
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'Google Chrome',
+      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
 
     // {
